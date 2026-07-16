@@ -115,8 +115,6 @@ Implement the frontend-only role-based access UX described in `ROLE_BASED_ACCESS
   - Must read:
     - `docs/specs/ROLE_BASED_ACCESS_UI_SPEC.md`
     - Changed files only.
-    - `docs/agents/review-format.md`
-    - `docs/agents/security-review-checklist.md`
   - Do not read:
     - Unchanged large files or build artifacts.
 - Source of Truth:

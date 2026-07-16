@@ -216,3 +216,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Submission-excluded repository tooling
+/.github/
+/AGENTS.md
+/AGENTS.ko.md
+/MAX/
+/skills/
+/docs/agents/
+/docs/reports/agent-runs/
+/frontend/admin/.github/
+/data_collect/.github/
+/data_collect/AGENTS.md
+/data_collect/AGENTS.ko.md
+/data_collect/MAX/
+/data_collect/skills/
+/data_collect/docs/agents/
+/data_collect/docs/reports/agent-runs/
+**/.config.kiro
+
+# Versioned data-collection reference datasets
+!/data_collect/data/
+!/data_collect/data/**

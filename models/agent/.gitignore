@@ -74,3 +74,8 @@ metadata_audit/
 docs/tasks/results/v2_retrieval_smoke
 docs/tasks/results/v2_name_recall
 docs/tasks/results/v2_anchored_probe
+docs/tasks/results/test_cases/results/
+docs/tasks/results/tests/
+docs/tasks/results/deployed_invoke_trace_summary.json
+docs/tasks/results/deployed_trace_ids.json
+docs/tasks/results/traces_fetched.json

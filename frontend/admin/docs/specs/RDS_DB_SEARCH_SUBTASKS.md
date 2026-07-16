@@ -180,8 +180,6 @@ Implement a search-only RDS inspection feature for the Lovv admin web against a 
 - Purpose: DB 검색 기능이 민감 데이터 노출, 권한 우회, SQL injection, secret exposure 위험을 만들지 않는지 검토합니다.
 - Required Context:
   - Full diff for implemented subtasks.
-  - `docs/agents/security-review-checklist.md`
-  - `docs/agents/review-format.md`
 - Target Files:
   - Read-only review of changed files.
 - Out of Scope:
