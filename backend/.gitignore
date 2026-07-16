@@ -1,0 +1,14 @@
+.aws-sam/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.env
+.env.*
+!.env.example
+.venv/
+.DS_Store
+.aws-sam-cors-build/
+.vscode/
+build.toml
+scratch/

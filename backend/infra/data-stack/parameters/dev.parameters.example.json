@@ -1,0 +1,54 @@
+[
+  {
+    "ParameterKey": "EnvName",
+    "ParameterValue": "dev"
+  },
+  {
+    "ParameterKey": "LovvDbName",
+    "ParameterValue": "lovvdev"
+  },
+  {
+    "ParameterKey": "DBInstanceClass",
+    "ParameterValue": "db.t4g.micro"
+  },
+  {
+    "ParameterKey": "DBAllocatedStorage",
+    "ParameterValue": "20"
+  },
+  {
+    "ParameterKey": "DBMasterUsername",
+    "ParameterValue": "lovvadmin"
+  },
+  {
+    "ParameterKey": "VpcCidr",
+    "ParameterValue": "10.40.0.0/16"
+  },
+  {
+    "ParameterKey": "EnableNatInstance",
+    "ParameterValue": "false"
+  },
+  {
+    "ParameterKey": "PublicSubnetCidr",
+    "ParameterValue": "10.40.1.0/24"
+  },
+  {
+    "ParameterKey": "PrivateSubnetACidr",
+    "ParameterValue": "10.40.10.0/24"
+  },
+  {
+    "ParameterKey": "PrivateSubnetCCidr",
+    "ParameterValue": "10.40.20.0/24"
+  },
+  {
+    "ParameterKey": "DevMysqlIngressCidr",
+    "ParameterValue": "10.40.0.0/16"
+  },
+  {
+    "ParameterKey": "RDSDeletionProtection",
+    "ParameterValue": "true"
+  },
+  {
+    "ParameterKey": "NatInstanceType",
+    "ParameterValue": "t4g.nano"
+  }
+]
