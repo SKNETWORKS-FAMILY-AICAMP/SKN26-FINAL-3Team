@@ -10,9 +10,7 @@ Lovv 서비스의 백엔드, 관리자 콘솔, 추천 Agent, 데이터 수집 �
 | `backend/` | 인증, 사용자 설정, 소도시, 추천 중계, 저장 일정, 관리자 API | AWS SAM, Python 3.12, Lambda, Aurora MySQL, DynamoDB |
 | `frontend/admin/` | Lovv 관리자 콘솔 | React 19, TypeScript, Vite, Vitest |
 | `models/agent/` | 소도시 추천 LangGraph 및 AgentCore 런타임 | Python 3.12, LangGraph, Bedrock, CDK |
-| `crawling/` | 일본 도시 데이터 수집 파이프라인 | Python 3.12, BeautifulSoup, Requests |
-| `data/` | 데이터 수집 결과와 기준 데이터 | JSON |
-| `database/` | 공용 데이터베이스 산출물 자리 | 현재 서비스 스키마는 `backend/schema/` 및 `backend/infra/data-stack/rds/`에 위치 |
+| `data_collect/` | 한국·일본 도시 데이터 수집, 전처리, 적재 및 벡터 인덱싱 | Python 3.12, uv, Terraform, AWS |
 | `docs/`, `wiki/` | 프로젝트 규칙, 명세, 보고서 | Markdown, mdBook |
 
 ## 컴포넌트 연결
@@ -24,6 +22,10 @@ frontend/admin
 backend /api/v1/recommendations
   -> Amazon Bedrock AgentCore Runtime
   -> models/agent
+
+data_collect
+  -> S3 / DynamoDB
+  -> backend / models/agent
 ```
 
 관리자 앱의 API 주소는 `VITE_LOVV_API_BASE_URL`로 설정합니다. 백엔드는
@@ -70,10 +72,27 @@ npm test
 npm run build
 ```
 
-일본 도시 데이터 수집:
+데이터 수집 및 전처리:
 
 ```bash
-python -m unittest discover -s crawling/JP/tests
+cd data_collect
+uv sync --frozen
+uv run pytest
+```
+
+크롤러:
+
+```bash
+cd data_collect/crawling
+uv sync --frozen
+uv run pytest
+```
+
+데이터 인프라:
+
+```bash
+terraform -chdir=data_collect/infrastructure/terraform fmt -check
+terraform -chdir=data_collect/infrastructure/terraform validate
 ```
 
 ## 이관 기준
